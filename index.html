@@ -2279,7 +2279,7 @@ body.tut-on #atlFab,body.tut-on .kb-dica{z-index:auto}
 .f2-stats .apt small{color:#ccc}
 .f2-r{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;background:repeating-linear-gradient(45deg,#fff,#fff 14px,#faf8ef 14px,#faf8ef 28px)}
 .f2-r .ficha-est{margin-top:2px}
-.f2-treino{margin-top:8px;background:#2a9d5a!important;color:#fff!important;cursor:pointer}.f2-hist{display:block;text-align:center;font-family:'Bangers',cursive;letter-spacing:1.5px;font-size:14px;background:var(--dark);color:var(--yellow);border:3px solid #000;padding:6px;text-decoration:none;box-shadow:3px 3px 0 var(--ac)}
+.tut-balao.tut-oculto{visibility:hidden}.tut-luz.fx{box-shadow:none;outline:none}#ptBoard g.tk.tut-pulsa{animation:tutTk 1s ease-in-out infinite}@keyframes tutTk{50%{filter:drop-shadow(0 0 7px #ffd400) brightness(1.35)}}.tut-mudou{margin:6px 0 0;padding-left:18px;max-height:42vh;overflow:auto}.tut-mudou li{margin:0 0 6px}.tut-mudou small{opacity:.7}.tut-tags{font-size:12.5px;font-weight:700;color:#7a5b00;margin-bottom:6px}.tm-d{color:#c0281e}.tm-c{color:#1f8a46}.f2-treino{margin-top:8px;background:#2a9d5a!important;color:#fff!important;cursor:pointer}.f2-hist{display:block;text-align:center;font-family:'Bangers',cursive;letter-spacing:1.5px;font-size:14px;background:var(--dark);color:var(--yellow);border:3px solid #000;padding:6px;text-decoration:none;box-shadow:3px 3px 0 var(--ac)}
 @media (max-width:760px){.f2{grid-template-columns:1fr}.f2-l{border-right:none;border-bottom:4px solid var(--dark)}.f2-img{min-height:0;max-width:420px;align-self:center;width:calc(100% - 28px)}}
 .f2-img{flex:none;aspect-ratio:600/1480;min-height:0;height:auto}
 .hs{background:var(--pg);color:#eee;padding:0 0 22px}
@@ -6485,7 +6485,8 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         { volta: 1 }
       ]}),
       tutB: () => ({ cam: '› TUTORIAL › BÁSICO', itens: TUT.itens('BÁSICO').map(x => Object.assign(x, { ok: (o => () => transicao(o))(x.ok) })).concat([{ volta: 1 }]) }),
-      tutP: () => ({ cam: '› TUTORIAL › PERSONAGENS', itens: TUT.itens('PERSONAGEM').map(x => Object.assign(x, { ok: (o => () => transicao(o))(x.ok) })).concat([{ volta: 1 }]) }),
+      tutP: () => ({ cam: '› TUTORIAL › PERSONAGENS', itens: ['DEFENSOR', 'COMBATENTE', 'APOIADOR'].map(cl => ({ ic: cl === 'DEFENSOR' ? '🛡️' : cl === 'COMBATENTE' ? '⚔️' : '💚', t: cl + 'ES', c: cl === 'DEFENSOR' ? 'var(--blue)' : cl === 'COMBATENTE' ? 'var(--red)' : '#2a9d5a', s: TUT.progresso('PERSONAGEM', cl), d: 'Os treinos dos ' + cl.toLowerCase() + 'es.', ok: () => { MN.clP = cl; abrir('tutPc'); } })).concat([{ volta: 1 }]) }),
+      tutPc: () => ({ cam: '› TUTORIAL › PERSONAGENS › ' + (MN.clP || '') + 'ES', itens: TUT.itens('PERSONAGEM', MN.clP).map(x => Object.assign(x, { ok: (o => () => transicao(o))(x.ok) })).concat([{ volta: 1 }]) }),
       tutA: () => ({ cam: '› TUTORIAL › AVANÇADO', itens: TUT.itens('AVANÇADO').map(x => Object.assign(x, { ok: (o => () => transicao(o))(x.ok) })).concat([{ volta: 1 }]) }),
       historias: () => ({ cam: '› HISTÓRIAS', itens: [
         { ic: '🌆', t: 'O MUNDO DE VERSUS', c: 'var(--estrategista)', d: 'As regiões, as eras, os titãs e as organizações que mudaram tudo.', ok: () => irHist('mundo') },
@@ -6510,7 +6511,7 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         { ic: '🎚️', t: 'VOLUME DOS EFEITOS', c: '#2a9d5a', d: 'Use ◀ ▶ para baixar ou subir o volume.', v: () => Math.round(SFX.vol() * 100) + '%', mud: dd => { let v = Math.round(SFX.vol() * 10) + (dd < 0 ? -1 : 1); if (v > 10) v = dd === undefined ? 1 : 10; if (v < 1) v = 1; SFX.set({ vol: v / 10 }); SFX.p('clique'); } },
         { volta: 1 }
       ]}),
-      versoes: () => ({ cam: '› VERSÕES', painel: '<h3>VERSÃO ATUAL · 28/11/2026</h3><ul><li>Cromo novo: Peça Nova (liga até 2 peças: Braço de Aço, Mira Biônica, Pernas Turbo), Engenharia Reversa (espelha um alvo e recebe os Reforços e curas dele), Arsenal (4 armas pela distância e pelas ações) e a Suprema Apenas um Campeão, que repete o tiro até errar.</li><li>Selvagem novo: Fome Incontrolável (Saciado, Inquieto e Faminto pela cota de dano do turno) e Mordida Faminta.</li><li>Fundadora: Raio Cronal saiu e entrou Tempo Guardado, o Bolsão que guarda até 2 ações para soltar no turno dela ou no do inimigo.</li><li>Alcance e dano: Rifle de Precisão Alvo 8 com +2 de dano a 5 casas ou mais; Arpão Alvo 4; Seis Tiros Alvo 4.</li><li>D.R.I.V.E. agora é Baluarte; Ancorar crava uma Âncora; Medidor em 9 habilidades que estavam sem; parte narrativa em todas as habilidades; recarregar a página volta para a capa.</li><li>Todo Apoiador cura, cada um do seu jeito: Sonhadora (cochilo de 4 PV no Sono Instantâneo), Betterfly (2 PV a quem acerta um Marcado), Golpista (Mão Leve repassa 3 PV), Assobio (Pássaro traz 3 PV), Saltadora (Salto no Espaço cura 3 o aliado), Ninguém (Manipulando Emoções cura 3 e tira 1 Penalidade), Axioma (Contraprova cura 4 o aliado), Fuzuê (desobediência dá 2 PV ao time) e Superior (Domínio cura 2 no início do turno).</li><li>3 cenários novos: Quartel em Chamas, Estúdio das Lutas do Poder e Hospital São Lázaro (36 arenas, todos automáticos).</li><li>Todos os 72 personagens têm página de história. Nomes reais novos para Sirene, Escala, Abissal, Reator Morto, Profanação, Cromo, Pescador, Coveiro, Selvagem, Maligno, Sutura e Fuzuê; Sobre revistos.</li><li>Mordida Faminta, Apenas um Campeão, Algazarra e Banquete de Sangue só miram inimigos; Peça de Reposição e Engenharia Reversa não miram o próprio personagem.</li><li>O jogo não trava mais quando um personagem cai no fim de um turno extra (Última Consulta da Sutura) depois que todos já jogaram.</li><li>A Segunda Opinião não copia mais a Última Consulta (deixava o alvo intocável).</li><li>Sutura: Triagem Fria corre 2 casas grátis rumo ao aliado com menos PV; Segunda Opinião escolhe qualquer cura, Reforço ou Penalidade da rodada.</li><li>Cromo: a Atualização vale contra o inimigo que ele acertou.</li><li>Selvagem: os estágios da Fome acumulam; Inquieto voa 1 casa grátis por turno e atravessa (a Baforada não tem mais o movimento).</li><li>Habilidades com várias opções (Arsenal, Qualquer Coisa Serve, Mugë, Jogo de Mão, Oficina de Campo) viram um botão só, que abre um quadro com as opções.</li><li>Equipes sugeridas revistas: agora são 48, com os 72 personagens (cada um em 2), misturando os 12 novos com os antigos.</li><li>🎓 Treinos de personagem: no Tutorial › Personagens ou no botão TREINAR da ficha, o Selvagem e a Sutura ganharam um treino jogável com cada mecânica e o efeito nos inimigos e aliados.</li><li>📜 HISTÓRIAS abriu no menu principal: o mundo de Versus, a história de cada personagem e os arquivos do universo (antes ficavam dentro do Manual).</li></ul><h3>VERSÃO 27/11/2026</h3><ul><li>12 personagens novos: Sirene, Escala, Abissal, Presságio, Cromo, Pescador, Coveiro, Selvagem, Sutura, Colar, Apresentador e Fuzuê. Agora são 72, com fichas, histórias, emblemas e Supremas.</li><li>As habilidades dos 12 funcionam sozinhas no site: casas de Umbra, Correntes, Cortina d’Água, Cova e Caixão, Peças da Sutura, tamanhos da Escala, Fisgado do Pescador, ordens do Fuzuê e o Colar mordendo junto com os aliados.</li><li>8 telas de carregamento novas.</li></ul><h3>25/11/2026</h3><ul><li>Neodímio: no Medidor do Aparato, tocar num personagem prende o Aparato nele (num inimigo, o site rola o teste de Físico). Campo Magnético e Polos Invertidos escolhem um só Aparato, e o Campo só aceita Aparato no chão.</li><li>Magnus: o site soma o dano dos Ataques Básicos do Monstro de Sangue. Na passiva, Magnus volta com 15 PV ou é eliminado sozinho; na Suprema, 10 de dano num turno faz o Monstro durar até o fim do turno seguinte.</li><li>Escolhas de um só: Retrato Vivo (um aliado, pode ser a própria Aquarela, e uma cor), Obra-Prima (uma cor), Toque Sanguessuga (um aliado) e Assalto de Identidade (um personagem).</li><li>Capa: as cenas aparecem inteiras, sem cortar, com o fundo desfocado da própria imagem nas sobras da tela.</li><li>Capa nova: as cenas da história do Versus trocam a cada 10 segundos, com a logo no canto de cada imagem. MANUAL ganhou a GALERIA, com as cenas, as artes dos personagens, de combate e das Supremas. O menu se ajusta à altura da tela, sem cortar botões nem textos.</li></ul><h3>23/11/2026</h3><ul><li>Narração retirada: fica só a música.</li><li>Ao abrir o site aparece uma tela preta “PRESSIONE PARA COMEÇAR”; o toque abre a capa animada já com a música e a narração.</li><li>A música não abaixa mais quando a narração fala e tenta começar assim que o site abre. As narrações da capa, do cenário, do Draft e do VS foram aparadas no começo e no fim (sem o clique do mouse).</li><li>Trilha sonora e narração: a música toca da capa ao combate, e uma voz anuncia a capa, a escolha do cenário e cada cenário, o começo do Draft, cada personagem escolhido e a tela VS. Opções ganhou MÚSICA, VOLUME DA MÚSICA e NARRAÇÃO.</li><li>Textos do SOBRE revistos: todo personagem agora cita um feito ou evento da sua história e pelo menos outro personagem.</li><li>Kazan: Levantar Voo virou a passiva Asas Grandiosas. Ele sempre atravessa personagens e obstáculos ao se mover e não é afetado por armadilhas, tinta, fumaça nem Casas Infernais no caminho; uma vez por turno, ao pousar depois de mover 2 casas ou mais, empurra 1 casa os inimigos adjacentes.</li><li>Imóvel: Avanço Temerário (e outras habilidades em linha que levam o personagem) não movem mais quem está Imóvel; o ataque sai só no adjacente.</li><li>Saltadora com artes novas: ficha, emblema, tela de combate e Suprema.</li><li>Peso da Relíquia soma +3 de dano sozinho contra quem feriu o Consagrado desde o último turno da Relicário. Textos de Revólver Sônico (Medidor), Interceptação e Fardo Aceito mais claros.</li><li>Correções: Plano Fantasma mira inimigos; Passo a Passo não trava mais quando há um modo de mirar aberto.</li><li>Correções do Medidor: Levantar Voo dá +4 casas; Dilaceração, Avanço Temerário e Chamas do Rei usam o Dano Contínuo aprimorado; Peso da Relíquia tira 1 casa de deslocamento; Blindagem Nuclear dá +1 na Defesa aos aliados adjacentes.</li><li>Correções: Blindagem Nuclear sem Cargas dá +1 casa (dava +2) e só dá Defesa com Cargas; Marca Titânica e Ponta Ácida com Medidor aplicam 2 efeitos (não 3); Xeque-Mate só tira ação na colisão; Interceptação e Fardo Aceito não miram o próprio personagem; Armadilha de Caça não cai na casa dele; Bomba de Magma só em casa vazia.</li><li>Passo a Passo: o Dano Contínuo aparece depois do dano do golpe, explicado (perde PV no início de cada turno), com o rótulo 🩸 DANO CONTÍNUO.</li><li>Kazan tem Suprema nova, Chuva de Magma: 3 bolas de fogo (+1 por Brasa) a até 4 casas; inimigo que começar o turno no Raio 1 de uma sofre 5 de dano. Substitui o Rastro Infernal.</li><li>Reverter o Tempo na própria Lady Bispo não tira mais o Além do Tempo (reforços não contam como Penalidade).</li><li>Animações: no início e no fim do turno e no fim da rodada, os PV não “voltam” antes de mostrar o dano; cada parte do dano (queda, Choque Térmico etc.) aparece com o seu número.</li><li>Atração Forçada: você escolhe para qual Aparato o personagem é puxado (antes ia sempre para o mais perto). Fora do turno, dá para usar com Medidor (+4 de dano em inimigo) e tocar no Aparato de destino.</li><li>Aparato de Neodímio com Medidor: depois do primeiro, o Neodímio coloca ou reposiciona mais 2 Aparatos (até 5 casas). Toque numa casa vazia para um novo, ou num Aparato seu e depois na casa nova.</li><li>Aparato de Neodímio no chão ou num aliado não rola mais dados (não precisa de teste).</li><li>Sem Aberturas: o Invicto só ataca quando o personagem em turno entra ou sai do Raio 1 dele (passar perto no caminho também conta).</li><li>Salto no Espaço: só um personagem salta por vez, a Saltadora ou um aliado.</li><li>As caixinhas de marcar viraram botões com chave liga e desliga.</li><li>O Medidor dos dois jogadores aparece também na barra de cima da partida.</li><li>Fim da rodada mais rápido: quando todos agiram, o botão aparece no quadro QUEM JOGA?, e a tecla R também fecha a rodada.</li><li>Som ao passar o mouse nas arenas.</li></ul><h3>VERSÃO 22/11/2026</h3><ul><li>Plano Fantasma: quem vai para o outro plano não afeta mais ninguém, nem com Miasma, auras ou passivas.</li><li>Possessão e Plano Fantasma agora são Mobilidade.</li><li>Memento Mori novo: o alvo sofre +4 de dano de todos os ataques e não recebe curas até o fim do próximo turno da Peste. “Lembre-te que vais Morrer, Criança.”</li><li>Profanação: Tentáculos do Abismo com 3 de dano; Medidor da Tempestade de Escamas dá +2 de dano; Medidor do Casulo cura 2 PV a cada ataque sofrido; Eclosão deixa Gigante por 2 rodadas e o Ataque Básico atinge 2 alvos.</li><li>Escolha dos times: toque no símbolo do cenário, no canto da tela, para ler a arena escolhida.</li><li>Passo a Passo: o que acontece no início e no fim de cada turno e no fim da rodada (cenário, Dano Contínuo, passivas) aparece em ordem, num quadro só dele.</li><li>Quem cai no início do próprio turno (Calor Radiante, Dano Contínuo) não age mais.</li><li>Guardar partida: se o navegador estiver sem espaço, as partidas guardadas mais antigas saem para caber a nova.</li><li>Nova página VERSÕES no menu principal.</li></ul><h3>VERSÃO 21/11/2026</h3><ul><li>Medonho novo: Aura de Pavor, Olhar Medonho com Imóvel, Grito Sem Rosto dentro da Aura e Sem Faixas com Atormentado.</li><li>Golpista: habilidades copiadas (Empréstimo, Cobrança e outras) contam como do personagem de origem.</li><li>Algo Irreal: o dado da Ilusão aparece em destaque no quadro de rolagem.</li><li>Multidão do Semelhante, Breu e Fresta, Rastro Infernal (o jogador monta o trajeto do Kazan), Reator Morto, Axioma e Sobrecarga do Dínamo revisados.</li><li>A peça eliminada fica no tabuleiro até a animação do K.O.; avisos e vitória esperam o Passo a Passo.</li><li>Modo justo: a Contrabandista escolhe Item e Contrabando.</li></ul><h3>VERSÃO 20/11/2026</h3><ul><li>Versão pública com 30 personagens e 13 arenas.</li><li>Golpista vira qualquer personagem: robôs da Manilhas, Breu e Fresta, formas do Cambiante e Monstro de Sangue.</li><li>Bloqueio Mental desliga também as passivas.</li><li>Golpe Flutuante em linha reta, Maleável com alcance 4, Defletir em destaque e Passo a Passo com animações.</li><li>Ajustes em Cambiante, Cavalo, Vale, D.R.I.V.E., Azeitona, Ritmista, Superior, Saltadora, Aquarela, Neodímio, Forasteiro, Sonhadora e Mordida Vampírica.</li></ul><h3>VERSÃO 19/11/2026</h3><ul><li>Etapas das ações: Automáticas ou Passo a Passo.</li><li>Modo justo no Turno guiado.</li><li>Partidas guardadas: o registro de cada partida, para ver, copiar ou baixar.</li><li>Quadro de ataque: quem ataca contra a Defesa de cada alvo, com a chance de acerto.</li></ul>', itens: [ { volta: 1 } ]}),
+      versoes: () => ({ cam: '› VERSÕES', painel: '<h3>VERSÃO ATUAL · 28/11/2026</h3><ul><li>Cromo novo: Peça Nova (liga até 2 peças: Braço de Aço, Mira Biônica, Pernas Turbo), Engenharia Reversa (espelha um alvo e recebe os Reforços e curas dele), Arsenal (4 armas pela distância e pelas ações) e a Suprema Apenas um Campeão, que repete o tiro até errar.</li><li>Selvagem novo: Fome Incontrolável (Saciado, Inquieto e Faminto pela cota de dano do turno) e Mordida Faminta.</li><li>Fundadora: Raio Cronal saiu e entrou Tempo Guardado, o Bolsão que guarda até 2 ações para soltar no turno dela ou no do inimigo.</li><li>Alcance e dano: Rifle de Precisão Alvo 8 com +2 de dano a 5 casas ou mais; Arpão Alvo 4; Seis Tiros Alvo 4.</li><li>D.R.I.V.E. agora é Baluarte; Ancorar crava uma Âncora; Medidor em 9 habilidades que estavam sem; parte narrativa em todas as habilidades; recarregar a página volta para a capa.</li><li>Todo Apoiador cura, cada um do seu jeito: Sonhadora (cochilo de 4 PV no Sono Instantâneo), Betterfly (2 PV a quem acerta um Marcado), Golpista (Mão Leve repassa 3 PV), Assobio (Pássaro traz 3 PV), Saltadora (Salto no Espaço cura 3 o aliado), Ninguém (Manipulando Emoções cura 3 e tira 1 Penalidade), Axioma (Contraprova cura 4 o aliado), Fuzuê (desobediência dá 2 PV ao time) e Superior (Domínio cura 2 no início do turno).</li><li>3 cenários novos: Quartel em Chamas, Estúdio das Lutas do Poder e Hospital São Lázaro (36 arenas, todos automáticos).</li><li>Todos os 72 personagens têm página de história. Nomes reais novos para Sirene, Escala, Abissal, Reator Morto, Profanação, Cromo, Pescador, Coveiro, Selvagem, Maligno, Sutura e Fuzuê; Sobre revistos.</li><li>Mordida Faminta, Apenas um Campeão, Algazarra e Banquete de Sangue só miram inimigos; Peça de Reposição e Engenharia Reversa não miram o próprio personagem.</li><li>O jogo não trava mais quando um personagem cai no fim de um turno extra (Última Consulta da Sutura) depois que todos já jogaram.</li><li>A Segunda Opinião não copia mais a Última Consulta (deixava o alvo intocável).</li><li>Sutura: Triagem Fria corre 2 casas grátis rumo ao aliado com menos PV; Segunda Opinião escolhe qualquer cura, Reforço ou Penalidade da rodada.</li><li>Cromo: a Atualização vale contra o inimigo que ele acertou.</li><li>Selvagem: os estágios da Fome acumulam; Inquieto voa 1 casa grátis por turno e atravessa (a Baforada não tem mais o movimento).</li><li>Habilidades com várias opções (Arsenal, Qualquer Coisa Serve, Mugë, Jogo de Mão, Oficina de Campo) viram um botão só, que abre um quadro com as opções.</li><li>Equipes sugeridas revistas: agora são 48, com os 72 personagens (cada um em 2), misturando os 12 novos com os antigos.</li><li>🎓 Treinos de personagem para os 72: no Tutorial › Personagens (por classe) ou no botão TREINAR da ficha. Cada habilidade é usada numa mesa de treino e o quadro O QUE MUDOU NA MESA mostra o efeito em cada inimigo e aliado, que pisca no tabuleiro. O treino espera a animação da Suprema e destaca o painel e o tabuleiro juntos quando a ação pede os dois.</li><li>📜 HISTÓRIAS abriu no menu principal: o mundo de Versus, a história de cada personagem e os arquivos do universo (antes ficavam dentro do Manual).</li></ul><h3>VERSÃO 27/11/2026</h3><ul><li>12 personagens novos: Sirene, Escala, Abissal, Presságio, Cromo, Pescador, Coveiro, Selvagem, Sutura, Colar, Apresentador e Fuzuê. Agora são 72, com fichas, histórias, emblemas e Supremas.</li><li>As habilidades dos 12 funcionam sozinhas no site: casas de Umbra, Correntes, Cortina d’Água, Cova e Caixão, Peças da Sutura, tamanhos da Escala, Fisgado do Pescador, ordens do Fuzuê e o Colar mordendo junto com os aliados.</li><li>8 telas de carregamento novas.</li></ul><h3>25/11/2026</h3><ul><li>Neodímio: no Medidor do Aparato, tocar num personagem prende o Aparato nele (num inimigo, o site rola o teste de Físico). Campo Magnético e Polos Invertidos escolhem um só Aparato, e o Campo só aceita Aparato no chão.</li><li>Magnus: o site soma o dano dos Ataques Básicos do Monstro de Sangue. Na passiva, Magnus volta com 15 PV ou é eliminado sozinho; na Suprema, 10 de dano num turno faz o Monstro durar até o fim do turno seguinte.</li><li>Escolhas de um só: Retrato Vivo (um aliado, pode ser a própria Aquarela, e uma cor), Obra-Prima (uma cor), Toque Sanguessuga (um aliado) e Assalto de Identidade (um personagem).</li><li>Capa: as cenas aparecem inteiras, sem cortar, com o fundo desfocado da própria imagem nas sobras da tela.</li><li>Capa nova: as cenas da história do Versus trocam a cada 10 segundos, com a logo no canto de cada imagem. MANUAL ganhou a GALERIA, com as cenas, as artes dos personagens, de combate e das Supremas. O menu se ajusta à altura da tela, sem cortar botões nem textos.</li></ul><h3>23/11/2026</h3><ul><li>Narração retirada: fica só a música.</li><li>Ao abrir o site aparece uma tela preta “PRESSIONE PARA COMEÇAR”; o toque abre a capa animada já com a música e a narração.</li><li>A música não abaixa mais quando a narração fala e tenta começar assim que o site abre. As narrações da capa, do cenário, do Draft e do VS foram aparadas no começo e no fim (sem o clique do mouse).</li><li>Trilha sonora e narração: a música toca da capa ao combate, e uma voz anuncia a capa, a escolha do cenário e cada cenário, o começo do Draft, cada personagem escolhido e a tela VS. Opções ganhou MÚSICA, VOLUME DA MÚSICA e NARRAÇÃO.</li><li>Textos do SOBRE revistos: todo personagem agora cita um feito ou evento da sua história e pelo menos outro personagem.</li><li>Kazan: Levantar Voo virou a passiva Asas Grandiosas. Ele sempre atravessa personagens e obstáculos ao se mover e não é afetado por armadilhas, tinta, fumaça nem Casas Infernais no caminho; uma vez por turno, ao pousar depois de mover 2 casas ou mais, empurra 1 casa os inimigos adjacentes.</li><li>Imóvel: Avanço Temerário (e outras habilidades em linha que levam o personagem) não movem mais quem está Imóvel; o ataque sai só no adjacente.</li><li>Saltadora com artes novas: ficha, emblema, tela de combate e Suprema.</li><li>Peso da Relíquia soma +3 de dano sozinho contra quem feriu o Consagrado desde o último turno da Relicário. Textos de Revólver Sônico (Medidor), Interceptação e Fardo Aceito mais claros.</li><li>Correções: Plano Fantasma mira inimigos; Passo a Passo não trava mais quando há um modo de mirar aberto.</li><li>Correções do Medidor: Levantar Voo dá +4 casas; Dilaceração, Avanço Temerário e Chamas do Rei usam o Dano Contínuo aprimorado; Peso da Relíquia tira 1 casa de deslocamento; Blindagem Nuclear dá +1 na Defesa aos aliados adjacentes.</li><li>Correções: Blindagem Nuclear sem Cargas dá +1 casa (dava +2) e só dá Defesa com Cargas; Marca Titânica e Ponta Ácida com Medidor aplicam 2 efeitos (não 3); Xeque-Mate só tira ação na colisão; Interceptação e Fardo Aceito não miram o próprio personagem; Armadilha de Caça não cai na casa dele; Bomba de Magma só em casa vazia.</li><li>Passo a Passo: o Dano Contínuo aparece depois do dano do golpe, explicado (perde PV no início de cada turno), com o rótulo 🩸 DANO CONTÍNUO.</li><li>Kazan tem Suprema nova, Chuva de Magma: 3 bolas de fogo (+1 por Brasa) a até 4 casas; inimigo que começar o turno no Raio 1 de uma sofre 5 de dano. Substitui o Rastro Infernal.</li><li>Reverter o Tempo na própria Lady Bispo não tira mais o Além do Tempo (reforços não contam como Penalidade).</li><li>Animações: no início e no fim do turno e no fim da rodada, os PV não “voltam” antes de mostrar o dano; cada parte do dano (queda, Choque Térmico etc.) aparece com o seu número.</li><li>Atração Forçada: você escolhe para qual Aparato o personagem é puxado (antes ia sempre para o mais perto). Fora do turno, dá para usar com Medidor (+4 de dano em inimigo) e tocar no Aparato de destino.</li><li>Aparato de Neodímio com Medidor: depois do primeiro, o Neodímio coloca ou reposiciona mais 2 Aparatos (até 5 casas). Toque numa casa vazia para um novo, ou num Aparato seu e depois na casa nova.</li><li>Aparato de Neodímio no chão ou num aliado não rola mais dados (não precisa de teste).</li><li>Sem Aberturas: o Invicto só ataca quando o personagem em turno entra ou sai do Raio 1 dele (passar perto no caminho também conta).</li><li>Salto no Espaço: só um personagem salta por vez, a Saltadora ou um aliado.</li><li>As caixinhas de marcar viraram botões com chave liga e desliga.</li><li>O Medidor dos dois jogadores aparece também na barra de cima da partida.</li><li>Fim da rodada mais rápido: quando todos agiram, o botão aparece no quadro QUEM JOGA?, e a tecla R também fecha a rodada.</li><li>Som ao passar o mouse nas arenas.</li></ul><h3>VERSÃO 22/11/2026</h3><ul><li>Plano Fantasma: quem vai para o outro plano não afeta mais ninguém, nem com Miasma, auras ou passivas.</li><li>Possessão e Plano Fantasma agora são Mobilidade.</li><li>Memento Mori novo: o alvo sofre +4 de dano de todos os ataques e não recebe curas até o fim do próximo turno da Peste. “Lembre-te que vais Morrer, Criança.”</li><li>Profanação: Tentáculos do Abismo com 3 de dano; Medidor da Tempestade de Escamas dá +2 de dano; Medidor do Casulo cura 2 PV a cada ataque sofrido; Eclosão deixa Gigante por 2 rodadas e o Ataque Básico atinge 2 alvos.</li><li>Escolha dos times: toque no símbolo do cenário, no canto da tela, para ler a arena escolhida.</li><li>Passo a Passo: o que acontece no início e no fim de cada turno e no fim da rodada (cenário, Dano Contínuo, passivas) aparece em ordem, num quadro só dele.</li><li>Quem cai no início do próprio turno (Calor Radiante, Dano Contínuo) não age mais.</li><li>Guardar partida: se o navegador estiver sem espaço, as partidas guardadas mais antigas saem para caber a nova.</li><li>Nova página VERSÕES no menu principal.</li></ul><h3>VERSÃO 21/11/2026</h3><ul><li>Medonho novo: Aura de Pavor, Olhar Medonho com Imóvel, Grito Sem Rosto dentro da Aura e Sem Faixas com Atormentado.</li><li>Golpista: habilidades copiadas (Empréstimo, Cobrança e outras) contam como do personagem de origem.</li><li>Algo Irreal: o dado da Ilusão aparece em destaque no quadro de rolagem.</li><li>Multidão do Semelhante, Breu e Fresta, Rastro Infernal (o jogador monta o trajeto do Kazan), Reator Morto, Axioma e Sobrecarga do Dínamo revisados.</li><li>A peça eliminada fica no tabuleiro até a animação do K.O.; avisos e vitória esperam o Passo a Passo.</li><li>Modo justo: a Contrabandista escolhe Item e Contrabando.</li></ul><h3>VERSÃO 20/11/2026</h3><ul><li>Versão pública com 30 personagens e 13 arenas.</li><li>Golpista vira qualquer personagem: robôs da Manilhas, Breu e Fresta, formas do Cambiante e Monstro de Sangue.</li><li>Bloqueio Mental desliga também as passivas.</li><li>Golpe Flutuante em linha reta, Maleável com alcance 4, Defletir em destaque e Passo a Passo com animações.</li><li>Ajustes em Cambiante, Cavalo, Vale, D.R.I.V.E., Azeitona, Ritmista, Superior, Saltadora, Aquarela, Neodímio, Forasteiro, Sonhadora e Mordida Vampírica.</li></ul><h3>VERSÃO 19/11/2026</h3><ul><li>Etapas das ações: Automáticas ou Passo a Passo.</li><li>Modo justo no Turno guiado.</li><li>Partidas guardadas: o registro de cada partida, para ver, copiar ou baixar.</li><li>Quadro de ataque: quem ataca contra a Defesa de cada alvo, com a chance de acerto.</li></ul>', itens: [ { volta: 1 } ]}),
       creditos: () => ({ cam: '› CRÉDITOS', painel: '<h3>VERSUS · COMBATES CÔMICOS</h3><p>1ª Edição</p><h3>CRIAÇÃO</h3><p>Derec e Deniel</p><h3>PERSONAGENS E UNIVERSO</h3><p>' + artes.length + ' personagens, ' + DATA.cen.length + ' arenas e um mundo inteiro de histórias.</p><h3>OBRIGADO POR JOGAR!</h3>', itens: [ { volta: 1 } ]})
     };
     let atual = 'raiz';
@@ -6615,7 +6616,7 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         else mostrarTitulo();
       },
       sair(){ clearInterval(dTimer); },
-      abrirTut(nv){ if (tela !== 'capa') return; pilha = [{ m: 'raiz', sel: 1 }]; atual = 'tutorial'; sel = 0; if (nv === 'PERSONAGEM') { pilha.push({ m: 'tutorial', sel: 2 }); atual = 'tutP'; } mostrarMenu(false); }
+      abrirTut(nv){ if (tela !== 'capa') return; pilha = [{ m: 'raiz', sel: 1 }]; atual = 'tutorial'; sel = 0; if (nv === 'PERSONAGEM') { pilha.push({ m: 'tutorial', sel: 2 }); atual = 'tutP'; if (MN.clP) { pilha.push({ m: 'tutP', sel: ['DEFENSOR', 'COMBATENTE', 'APOIADOR'].indexOf(MN.clP) }); atual = 'tutPc'; } } mostrarMenu(false); }
     };
   })();
   function atualizarCapa(){ MN.entrar(); }
@@ -13964,6 +13965,32 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         ] }
     ];
 
+
+      // ── ferramentas dos treinos: o que mudou na mesa ──
+      const TRN = (() => {
+        const limpa = t => String(t || '').replace(/<[^>]+>/g, '');
+        const foto = () => ({ c: S.times.flat().map(c => ({ c, pv: c.pv, pos: c.pos || null, elim: !!c.elim, imo: !!c.imo, efs: (c.efs || []).map(e => e.nome) })), est: (S.est || []).map(e => e.id), log: (S.log || []).length });
+        function mudou(f0, K){
+          const out = [], refs = []; if (!f0 || !S.times) return { html: '', refs };
+          const r0 = K ? P(K) : null;
+          S.times.forEach((tm, j) => tm.forEach((c, i) => {
+            const a = f0.c.find(x => x.c === c); if (!a) return; const L0 = [];
+            if (c.elim && !a.elim) L0.push('<b class="tm-d">caiu</b>');
+            else if (c.pv !== a.pv) L0.push((c.pv < a.pv ? '<b class="tm-d">−' + (a.pv - c.pv) : '<b class="tm-c">+' + (c.pv - a.pv)) + ' PV</b> (' + a.pv + ' → ' + c.pv + ')');
+            if ((c.pos || null) !== a.pos) L0.push(c.pos ? (a.pos ? 'foi de ' + a.pos + ' para <b>' + c.pos + '</b>' : 'voltou ao tabuleiro em <b>' + c.pos + '</b>') : 'saiu do tabuleiro');
+            if (c.imo && !a.imo) L0.push('ficou <b>Imóvel</b>');
+            (c.efs || []).forEach(e => { if (!a.efs.includes(e.nome)) L0.push('＋ <b>' + e.nome + '</b>' + (e.faz ? ': ' + limpa(e.faz) : '')); });
+            a.efs.forEach(n => { if (!(c.efs || []).some(e => e.nome === n)) L0.push('− ' + n + ' acabou'); });
+            if (!L0.length) return;
+            refs.push(j + ',' + i);
+            const papel = r0 && j === r0[0] ? (i === r0[1] ? 'quem usou' : 'aliado') : 'inimigo';
+            out.push('<li><b>' + CH[c.k].icon + ' ' + CH[c.k].nome + '</b> <small>(' + papel + ')</small><br>' + L0.join('<br>') + '</li>');
+          }));
+          (S.est || []).forEach(e => { if (!f0.est.includes(e.id) && e.cell) out.push('<li>🏗️ Estrutura <b>' + (e.tipo || '') + '</b> em ' + e.cell + (e.info ? ': ' + limpa(e.info) : '') + '</li>'); });
+          return { html: out.length ? '<ul class="tut-mudou">' + out.join('') + '</ul>' : '', refs };
+        }
+        return { foto, mudou, limpa };
+      })();
       // ── TREINOS DE PERSONAGEM ──
       (() => {
         const fomeL = () => [...$$('#ptAcao .ac-linha')].find(e => /FOME/.test(e.textContent)) || $('#ptAcao');
@@ -13979,7 +14006,7 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         const SEL_A = ['selvagem', 'sutura', 'kael'], SUT_A = ['sutura', 'bigorna', 'selvagem'], INI = ['johnny', 'torre', 'mira'];
         const fome = (f, b) => () => { const c = C('selvagem'); c.fome = f; c.bestia = b; c.danoT = 0; };
         return [
-      { id: 'p-selvagem', key: 'selvagem', nivel: 'PERSONAGEM', n: 1, ic: '🐺', c: 'var(--red)', nome: 'Selvagem', desc: 'Combatente. A Fome em três estágios, como cada fera muda as habilidades e a Besta Solta.',
+      { id: 'p-selvagem', key: 'selvagem', cl: 'COMBATENTE', nivel: 'PERSONAGEM', n: 1, ic: '🐺', c: 'var(--red)', nome: 'Selvagem', desc: 'Combatente. A Fome em três estágios, como cada fera muda as habilidades e a Besta Solta.',
         cena: () => cena({ a: SEL_A, b: INI, pos: { selvagem: 'H5', sutura: 'K5', kael: 'K3', johnny: 'F5', torre: 'D7', mira: 'C4' } }),
         passos: [
           { t: 'Treino: Selvagem', x: 'O Selvagem é um <b>Combatente</b> de 25 PV que ataca com <b>Físico</b>. Três feras vivem dentro dele: um Kraken, um Dragão e um Lobisomem. Quanto mais tempo ele passa sem causar dano, mais elas tomam o corpo dele.<br><br>Neste treino você vai ver cada estágio da Fome, o que muda nos inimigos e a Suprema.' },
@@ -14025,10 +14052,10 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
           pAplicar('Toque em <b>APLICAR</b>: cada inimigo acertado sofre o dano e é <b>puxado até ficar colado no Kraken</b>. A Mira para atrás da Torre, porque a Torre ocupa o caminho.'),
           { antes: () => cena({ a: SEL_A, b: INI, pos: { selvagem: 'H5', sutura: 'K5', kael: 'K3', johnny: 'A3', torre: 'B6', mira: 'E5' }, fn: () => { fome('fam', 'garras')(); C('mira').pv = 9; } }),
             t: '🎯 Desafio', x: 'Agora sem dados combinados. O Selvagem está <b>Faminto</b> e a Mira está com 9 PV, a 3 casas.<br><br><b>Derrube a Mira neste turno.</b> Dica: chegue perto e lembre que a Mordida Faminta tem +1 casa de alcance pelos Tentáculos.' },
-          { alvo: '#ptAcao', permite: t => !(t.closest && t.closest('[data-fimturno]')), ok: () => { const m = C('mira'); return !!(m && m.elim); }, t: 'Sua vez', x: 'Derrube a Mira. Se os dados não ajudarem, toque em <b>SAIR</b> e comece o treino de novo pelo menu.' },
+          { alvo: () => [$('#ptAcao'), $('#ptBoard')], permite: t => !(t.closest && t.closest('[data-fimturno]')), ok: () => { const m = C('mira'); return !!(m && m.elim); }, pular: true, t: 'Sua vez', x: () => (modo ? 'O jogo pede: <b>' + TRN.limpa(($('.ac-modo') || {}).innerText || '').split('\n')[0].replace('✕ CANCELAR', '') + '</b><br>Toque no tabuleiro ou na lista do painel.' : 'Escolha a ação no painel. Quando ela pedir uma casa ou um alvo, toque no tabuleiro.') + '<br><br>Derrube a Mira. Se os dados não ajudarem, toque em <b>PULAR</b>.' },
           { fim: true, t: 'Treino concluído!', x: 'Você viu os três estágios da Fome, as feras acumulando, o Abraço que prende, a Baforada em linha e a Besta Solta.' }
         ] },
-      { id: 'p-sutura', key: 'sutura', nivel: 'PERSONAGEM', n: 2, ic: '🩺', c: 'var(--green, #2a9d5a)', nome: 'Sutura', desc: 'Apoiadora. Triagem Fria, as três Peças, a Segunda Opinião que copia efeitos e a Doadora Universal.',
+      { id: 'p-sutura', key: 'sutura', cl: 'APOIADOR', nivel: 'PERSONAGEM', n: 2, ic: '🩺', c: 'var(--green, #2a9d5a)', nome: 'Sutura', desc: 'Apoiadora. Triagem Fria, as três Peças, a Segunda Opinião que copia efeitos e a Doadora Universal.',
         cena: () => cena({ a: SUT_A, b: INI, pos: { sutura: 'K6', bigorna: 'H6', selvagem: 'F5', johnny: 'E5', torre: 'E6', mira: 'G8' }, fn: () => { C('bigorna').pv = 20; } }),
         passos: [
           { t: 'Treino: Sutura', x: 'A Sutura é uma <b>Apoiadora</b> de 25 PV que ataca com <b>Astúcia</b>. Ela faz as contas antes de tratar alguém: só cuida de quem ainda compensa salvar.<br><br>Neste treino você vai ver como ela ajuda os aliados e como copia efeitos de qualquer personagem.' },
@@ -14061,14 +14088,108 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
           { antes: () => cena({ a: SUT_A, b: INI, med: [3, 2], pos: { sutura: 'K6', bigorna: 'H6', selvagem: 'F5', johnny: 'E5', torre: 'E6', mira: 'G8' } }),
             t: '★ Doadora Universal', x: 'O time tem 3 de Medidor. Na Suprema, a Sutura se desmonta inteira e espalha as peças entre os aliados.' },
           pQuem('sutura', 'a Sutura'),
-          { alvo: '#ptAcao [data-hab="sup"]', permite: '#ptAcao [data-hab="sup"]', ok: () => !!(modo && modo.t === 'hab') || aberto('mAcao'), t: 'Use a Suprema', x: 'Toque em <b>★ DOADORA UNIVERSAL</b>.' },
+          { alvo: '#ptAcao [data-hab="sup"]', permite: '#ptAcao [data-hab="sup"]', ok: () => !!(modo && modo.t === 'hab') || aberto('mAcao'), t: 'Use a Suprema', x: 'Toque em <b>★ DOADORA UNIVERSAL</b>.', antes: () => { TRN.f0 = TRN.foto(); } },
           pUsar('Todos os aliados já estão marcados. Toque em <b>USAR ▶</b>.'),
           pDireto('Sem teste. Toque em <b>APLICAR</b>.'),
+          { alvo: '#ptBoard .tb-svg', t: 'O que mudou na mesa', antes: () => { TRN.m = TRN.mudou(TRN.f0, 'sutura'); }, pulsa: () => TRN.m.refs, x: () => 'Os aliados que piscam no tabuleiro receberam as Peças. Cada selo é um bônus de verdade, já valendo:' + TRN.m.html },
           { alvo: '#ptBoard .tb-svg', t: 'Só a Cabeça', x: 'Por 2 rodadas a Sutura sai do tabuleiro e <b>cada aliado recebe as 3 Peças</b> ao mesmo tempo. A <b>Cabeça</b> dela fica como Estrutura em K6: dali, ela usa a Segunda Opinião de graça uma vez por turno.<br><br>A Cabeça pode ser atacada. Se for acertada, a Suprema acaba e ela se remonta ali com metade dos PV atuais. No fim, ela se remonta ao lado de qualquer aliado.' },
           { fim: true, t: 'Treino concluído!', x: 'Você viu a Triagem Fria, as Peças agindo no turno do aliado, a Segunda Opinião copiando uma Penalidade e a Doadora Universal.' }
         ] }
         ];
       })().forEach(x => LICOES.push(x));
+
+      // ── TREINOS GERADOS A PARTIR DA FICHA (todos os outros personagens) ──
+      (() => {
+        const FEITOS = new Set(LICOES.filter(x => x.key).map(x => x.key));
+        const up = t => String(t || '').toUpperCase(), limpa = TRN.limpa;
+        const btnDe = nome => [...$$('#ptAcao [data-hab], #ptAcao [data-grupo]')].find(b => up(b.innerText).includes(up(nome)));
+        const cellAt = (o, d, k) => { const c = CELL[o]; return c ? AX[(c.q + DIR6[d][0] * k) + ',' + (c.r + DIR6[d][1] * k)] || null : null; };
+        const TPL = { perto: [[0, 1], [0, 2], [1, 1], [3, 1], [4, 1]], medio: [[0, 2], [0, 3], [1, 2], [3, 1], [2, 2]], longe: [[0, 4], [0, 5], [1, 4], [3, 2], [4, 2]], aliados: [[0, 4], [1, 4], [2, 4], [3, 1], [4, 1]] };
+        const ordem = h => { const a = up(h.a), n = +((a.match(/\d+/) || [0])[0]);
+          if (/ADJACENTE|RAIO 1\b|PESSOAL/.test(a)) return ['perto', 'medio', 'aliados', 'longe'];
+          if (n >= 4) return ['medio', 'longe', 'perto', 'aliados'];
+          return ['perto', 'medio', 'longe', 'aliados']; };
+        const POOL_A = ['kael', 'bispo', 'torre', 'cupido', 'cavalo'], POOL_B = ['oliva', 'johnny', 'mira', 'fantasma', 'sable', 'invicto'];
+        const timesDe = K => { const a = [K].concat(POOL_A.filter(x => x !== K).slice(0, 2)); return { a, b: POOL_B.filter(x => x !== K && !a.includes(x)).slice(0, 3) }; };
+        function montar(K, tpl, fn){
+          const tm = timesDe(K), pos = { [K]: 'F6' }, ps = TPL[tpl];
+          [tm.b[0], tm.b[1], tm.b[2], tm.a[1], tm.a[2]].forEach((k, n) => { pos[k] = cellAt('F6', ps[n][0], ps[n][1]); });
+          cena({ a: tm.a, b: tm.b, med: [5, 2], pos, fn: () => {
+            const livres = [[5, 1], [5, 2], [2, 1], [4, 2], [2, 3]].map(([d, q]) => cellAt('F6', d, q)).filter(Boolean);
+            S.times.flat().forEach(c => { if (!c.pos) { const z = livres.find(id => !S.times.flat().some(x => x.pos === id)); if (z) c.pos = z; } });
+            tm.a.slice(1).forEach(k => { const c = C(k); if (c) c.pv = Math.ceil(c.max / 2); });
+            const c = C(K); if (c && c.max > 5) c.pv = c.max - 5;
+            if (fn) fn(tm);
+          } });
+          S.vez = 0; render();
+          const b = $('#ptTimes [data-initurno="' + P(K).join(',') + '"]'); if (b && !b.disabled) b.click();
+          render();
+          return tm;
+        }
+        function prep(K, h, sup){
+          const tries = sup ? ['perto', 'medio', 'longe', 'aliados'] : ordem(h);
+          const bt = () => sup ? $('#ptAcao [data-hab="sup"]') : btnDe(h.n);
+          for (const t of tries) { const tm = montar(K, t); const b = bt(); if (b && !b.disabled) return { ok: true, tm, tpl: t };
+            if (b && /forma|tamanho|painel/i.test(b.innerText)) { const tg = [...$$('#ptAcao .ac-linha button:not([disabled]), #ptAcao [data-forma]:not([disabled])')];
+              for (const g of tg) { const nmg = limpa(g.innerText).trim(); g.click(); render(); const b2 = bt(); if (b2 && !b2.disabled) return { ok: true, tm, tpl: t, nota: nmg }; } } }
+          const tm = montar(K, tries[0]), b = bt();
+          return { ok: false, tm, motivo: b ? limpa(b.innerText).replace(/\s+/g, ' ').trim() : 'esta habilidade não aparece como botão nesta situação' };
+        }
+        const info = h => [h.c != null && h.c >= 0 ? (h.c === 0 ? 'sem ação' : h.c + (h.c > 1 ? ' ações' : ' ação')) : '', h.a ? h.a.toLowerCase() : '', h.x >= 0 ? 'teste de ' + ['Físico', 'Destreza', 'Visão', 'Astúcia'][h.x] : 'sem teste', h.k || ''].filter(Boolean).join(' · ');
+        function passosHab(K, h, sup, aprim){
+          let ctx = { ok: false, motivo: '' }, f0 = null, m = { html: '', refs: [] };
+          const nm = (sup ? '★ ' : '') + h.n, bt = () => sup ? $('#ptAcao [data-hab="sup"]') : btnDe(h.n);
+          const feito = () => {
+            if (!ctx.ok || aberto('mAcao') || modo || $('.grp-fundo') || (typeof filaPos !== 'undefined' && filaPos.length)) return false;
+            const L = S.log || [], novos = L.slice(f0.log).map(x => typeof x === 'string' ? x : (x.t || x.txt || x.tx || ''));
+            const c = C(K);
+            return novos.some(x => String(x).includes(h.n)) || (!!c && (c.gastas || 0) > ctx.g0) || (sup && !!c && c.supUsada);
+          };
+          const guia = () => {
+            if ($('.grp-fundo')) return 'Escolha uma das opções no quadro.';
+            if (aberto('mAcao')) {
+              if ($('#mAcao #rsRolar')) return 'O quadro mostra o teste: quantos dados, contra qual Defesa e a chance de acertar cada alvo. Toque em <b>ROLAR</b>.';
+              if ($('#mAcao [data-op]')) return 'Escolha uma das opções e toque em <b>APLICAR</b>.';
+              return 'A caixa <b>O QUE VAI ACONTECER AO APLICAR</b> mostra o efeito em cada personagem. Toque em <b>APLICAR</b>.';
+            }
+            if (modo) { const bn = $('.ac-modo'), tx = bn ? limpa(bn.innerText).split('\n')[0].replace('✕ CANCELAR', '').trim() : '';
+              return 'O jogo pede: <b>' + tx + '</b><br>Toque no tabuleiro (casas amarelas ou personagens) ou na lista do painel' + ($('#ptAcao [data-confirmar]') ? ' e depois em <b>USAR ▶</b>' : [...$$('.ac-modo button')].some(x => /PRONTO/.test(x.innerText)) ? ' e depois em <b>✓ PRONTO</b>' : '') + '.'; }
+            const ts = $('#toast'), av = ts && !ts.hidden ? '<br><br><small>Aviso do jogo: ' + limpa(ts.innerText) + '</small>' : '';
+            return 'Toque em <b>' + up(nm) + '</b> no painel.' + av;
+          };
+          const alvoUso = () => { const q = $('.grp-quadro'); if (q) return q; if (aberto('mAcao')) return $('#mAcao .modal-caixa'); if (modo) return [$('.ac-modo'), $('#ptBoard')]; return bt(); };
+          const L = [
+            { antes: () => { ctx = prep(K, h, sup); const c = C(K); ctx.g0 = c ? c.gastas || 0 : 0; f0 = TRN.foto(); },
+              alvo: () => bt() || '#ptAcao', t: nm,
+              x: () => '<div class="tut-tags">' + (sup ? 'SUPREMA · ' + (h.m || '3') + ' Medidor · ' : '') + info(h) + '</div>' + h.d + (h.p && !sup ? '<br><br><b>⚡ Aprimorada:</b> ' + h.p : '') + (ctx.nota ? '<br><br>🔁 No treino já trocamos para <b>' + ctx.nota + '</b> na linha do painel, porque ela só funciona assim.' : '') + (ctx.ok ? '' : '<br><br>🔒 Nesta mesa de treino o botão fica travado (<i>' + ctx.motivo + '</i>). Numa partida, ela fica livre quando a condição da ficha acontece.') }
+          ];
+          if (aprim) L.push({ pularSe: () => !ctx.ok || !$('.ac-apr'), alvo: '.ac-apr', permite: t => !!t.closest('.ac-apr'), ok: () => !!($('#acApr') && $('#acApr').checked), t: '⚡ Aprimorar', x: 'Marque <b>⚡ APRIMORAR</b> antes de usar. Gasta 1 Medidor do time e a habilidade ganha o efeito <b>+1 MEDIDOR</b> da ficha: ' + h.p });
+          L.push({ pularSe: () => !ctx.ok, alvo: alvoUso, permite: t => !!(t.closest && !t.closest('[data-fimturno]') && !t.closest('#ptMenu')), ok: feito, pular: true, t: 'Use ' + nm, x: guia, dados: 'alto' });
+          L.push({ pularSe: () => !ctx.ok, antes: () => { m = TRN.mudou(f0, K); }, alvo: '#ptBoard .tb-svg', pulsa: () => m.refs, t: 'O que mudou na mesa',
+            x: () => m.html ? 'Quem pisca no tabuleiro foi afetado:' + m.html : 'Nada mudou de PV, posição ou selo agora. Este efeito aparece depois, na hora certa (no próximo turno, quando alguém ataca ou quando a condição da ficha acontece).' });
+          return L;
+        }
+        const ordemCl = { DEFENSOR: 0, COMBATENTE: 1, APOIADOR: 2 };
+        DATA.chars.filter(c => !FEITOS.has(c.key)).sort((a, b) => (ordemCl[a.classe] - ordemCl[b.classe]) || a.sub.localeCompare(b.sub) || a.nome.localeCompare(b.nome)).forEach(ch => {
+          const K = ch.key, pas = ch.habs.filter(h => !h.a), ats = ch.habs.filter(h => h.a);
+          const primP = ats.find(h => h.p);
+          const lic = { id: 'p-' + K, key: K, nivel: 'PERSONAGEM', ic: ch.icon, c: ch.ac, nome: ch.nome.charAt(0) + ch.nome.slice(1).toLowerCase(), cl: ch.classe,
+            desc: ch.classe.charAt(0) + ch.classe.slice(1).toLowerCase() + ' · ' + ch.sub.charAt(0) + ch.sub.slice(1).toLowerCase() + '. ' + (pas.length ? 'Passivas, ' : '') + 'cada habilidade e a Suprema, com o que muda na mesa.' };
+          lic.cena = () => montar(K, 'perto');
+          lic.passos = [
+            { t: 'Treino: ' + ch.nome, x: '<div class="tut-tags">' + ch.classe + ' · ' + ch.sub + ' · ' + ch.pv + ' PV · Ataque Básico de ' + ({ FIS: 'Físico', DES: 'Destreza', VIS: 'Visão', AST: 'Astúcia' }[ch.atk] || ch.atk) + '</div>' + (ch.estilo || '') + '<br><br>Você vai usar cada habilidade numa mesa de treino, com dados combinados, e ver o que muda nos inimigos e nos aliados.' },
+            ...pas.map(h => ({ alvo: () => [...$$('#ptAcao [data-pasv], #ptAcao .ac-linha, #ptAcao .ac-escp, #ptAcao button')].find(e => up(e.innerText).includes(up(h.n))) || $('#ptAcao .ac-pas') || '#ptAcao', t: '🔸 Passiva: ' + h.n, x: h.d + '<br><br><small>Passivas funcionam sozinhas, sem gastar ação. Quando têm escolha ou botão, eles aparecem no painel do turno.</small>' })),
+            ...ats.flatMap(h => passosHab(K, h, false, h === primP)),
+            ...passosHab(K, ch.supH, true, false),
+            { antes: () => { montar(K, 'medio', tm => { const e = C(tm.b[0]); if (e) e.pv = 4; lic.alvoD = tm.b[0]; }); },
+              alvo: () => [$('#ptAcao'), $('#ptBoard')], permite: t => !!(t.closest && !t.closest('[data-fimturno]') && !t.closest('#ptMenu')), ok: () => { const e = C(lic.alvoD); return !!(e && e.elim); }, pular: true, t: '🎯 Desafio',
+              x: () => (modo ? 'O jogo pede: <b>' + limpa(($('.ac-modo') || {}).innerText || '').split('\n')[0].replace('✕ CANCELAR', '').trim() + '</b><br>Toque no tabuleiro ou na lista do painel.<br><br>' : '') + 'Turno livre, sem dados combinados: derrube <b>' + (CH[lic.alvoD] ? CH[lic.alvoD].nome : '') + '</b>, que está com 4 PV. Escolha a ação no painel; quando ela pedir uma casa ou um alvo, toque no tabuleiro. Se os dados não ajudarem, toque em <b>PULAR</b>.' },
+            { fim: true, t: 'Treino concluído!', x: 'Você usou cada habilidade de ' + ch.nome + ' e viu o que ela muda na mesa. Dá para voltar a este treino quando quiser, pelo menu ou pelo botão 🎓 TREINAR da ficha.' }
+          ];
+          LICOES.push(lic);
+        });
+        LICOES.filter(x => x.nivel === 'PERSONAGEM').forEach((x, n) => { x.n = n + 1; if (!x.cl) x.cl = (CH[x.key] || {}).classe; });
+      })();
 
     // ── interface do tutorial ──
     function criarUI(){
@@ -14079,33 +14200,41 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.tut === 'ok') proximo();
         else if (b.dataset.tut === 'sair') sair();
-        else if (b.dataset.tut === 'prox') { const i = LICOES.indexOf(L), nx = LICOES[i + 1]; sair(nx && nx.nivel === L.nivel && nx.id); }
+        else if (b.dataset.tut === 'prox') { const nx = proxL(L); sair(nx && nx.id); }
         else if (b.dataset.tut === 'menu') sair();
       });
     }
     function mostrar(){
       const p = L.passos[k]; avancando = false;
-      if (p.antes) { livre = true; try { p.antes(); } finally { livre = false; } }
+      if (p.antes) { livre = true; try { p.antes(); } catch (er) { console.error(er); } finally { livre = false; } }
+      if (p.pularSe && k < L.passos.length - 1) { let v = false; try { v = p.pularSe(); } catch (_) {} if (v) { k++; mostrar(); return; } }
+      const pT = typeof p.t === 'function' ? p.t() : p.t, pX = typeof p.x === 'function' ? p.x() : p.x; bal._x = pX;
       Math.random = p.dados === 'alto' ? () => 0.97 : p.dados === 'baixo' ? () => 0.02 : rnd0;
       const total = L.passos.length;
       bal.innerHTML = '<div class="tut-top"><span>' + L.nivel + ' · ' + L.n + ' · ' + L.nome.toUpperCase() + '</span><button data-tut="sair" title="Sair do tutorial (Esc)">SAIR ✕</button></div>' +
-        '<h4>' + p.t + '</h4><div class="tut-tx">' + p.x + '</div>' +
+        '<h4>' + pT + '</h4><div class="tut-tx">' + pX + '</div>' +
         '<div class="tut-pe"><span class="tut-n">' + (k + 1) + ' / ' + total + '</span>' +
-        (p.fim ? (LICOES[LICOES.indexOf(L) + 1] && LICOES[LICOES.indexOf(L) + 1].nivel === L.nivel ? '<button data-tut="prox" class="tut-b">' + (L.key ? 'PRÓXIMO TREINO ▶' : 'PRÓXIMA LIÇÃO ▶') + '</button>' : '') + '<button data-tut="menu" class="tut-b sec">MENU</button>'
-          : p.ok ? '<span class="tut-faca">👉 Faça no jogo</span>' : '<button data-tut="ok" class="tut-b">PRÓXIMO ▶</button>') + '</div>';
+        (p.fim ? (proxL(L) ? '<button data-tut="prox" class="tut-b">' + (L.key ? 'PRÓXIMO TREINO ▶' : 'PRÓXIMA LIÇÃO ▶') + '</button>' : '') + '<button data-tut="menu" class="tut-b sec">MENU</button>'
+          : p.ok ? '<span class="tut-faca">👉 Faça no jogo</span>' + (p.pular ? '<button data-tut="ok" class="tut-b sec">PULAR ▶</button>' : '') : '<button data-tut="ok" class="tut-b">PRÓXIMO ▶</button>') + '</div>';
       bal.classList.remove('vem'); bal.offsetWidth; bal.classList.add('vem');
       if (p.fim) marcarFeito(L.id);
       alvoEl = null;
-      setTimeout(() => { const el = Q(p.alvo); if (el && el.scrollIntoView) el.scrollIntoView({ block: el.closest('.modal') ? 'nearest' : 'center', behavior: document.body.classList.contains('mn-calmo') ? 'auto' : 'smooth' }); posicionar(); }, 60);
+      setTimeout(() => { let el = Q(p.alvo); if (Array.isArray(el)) el = null; if (el && el.scrollIntoView) el.scrollIntoView({ block: el.closest('.modal') ? 'nearest' : 'center', behavior: document.body.classList.contains('mn-calmo') ? 'auto' : 'smooth' }); posicionar(); }, 60);
     }
+    function proxL(l){ const v = LICOES.filter(x => x.nivel === l.nivel && x.cl === l.cl), i = v.indexOf(l); return v[i + 1] || null; }
     function proximo(){ if (!L) return; if (k < L.passos.length - 1) { k++; mostrar(); } }
     function posicionar(){
       if (!L) return;
-      const p = L.passos[k], el = Q(p.alvo); alvoEl = el;
-      const W = innerWidth, H = innerHeight;
-      let r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+      const p = L.passos[k], W = innerWidth, H = innerHeight;
+      const fx = document.querySelector('.fx-sup, .fx-vs, .fx-vs2');
+      bal.classList.toggle('tut-oculto', !!fx);
+      if (fx) { luz.classList.remove('on'); luz.classList.add('fx'); return; }
+      luz.classList.remove('fx');
+      const elA = Q(p.alvo), lista = Array.isArray(elA) ? elA.filter(e => e && e.getBoundingClientRect) : null, el = lista ? lista[0] : elA; alvoEl = el;
+      let r = lista ? (() => { const rs = lista.map(e => e.getBoundingClientRect()).filter(q => q.width > 1 && q.height > 1); if (!rs.length) return null; const l = Math.min(...rs.map(q => q.left)), t = Math.min(...rs.map(q => q.top)), rr = Math.max(...rs.map(q => q.right)), b = Math.max(...rs.map(q => q.bottom)); return { left: l, top: t, right: rr, bottom: b, width: rr - l, height: b - t }; })()
+        : el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
       if (r && (r.width < 2 || r.height < 2)) r = null;
-      if (r && el && getComputedStyle(el).position !== 'fixed' && (r.top < 60 || r.bottom > H - 10) && r.height < H - 120 && Date.now() - (posicionar.rol || 0) > 900) { posicionar.rol = Date.now(); el.scrollIntoView({ block: el.closest('.modal') ? 'nearest' : 'center' }); r = el.getBoundingClientRect(); }
+      if (r && el && !lista && getComputedStyle(el).position !== 'fixed' && (r.top < 60 || r.bottom > H - 10) && r.height < H - 120 && Date.now() - (posicionar.rol || 0) > 900) { posicionar.rol = Date.now(); el.scrollIntoView({ block: el.closest('.modal') ? 'nearest' : 'center' }); r = el.getBoundingClientRect(); }
       if (r) { const pd = 6, x = Math.max(2, r.left - pd), y = Math.max(2, r.top - pd), w = Math.min(W - 4, r.right + pd) - x, h = Math.min(H - 4, r.bottom + pd) - y;
         Object.assign(luz.style, { left: x + 'px', top: y + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, h) + 'px' }); luz.classList.add('on'); }
       else { Object.assign(luz.style, { left: W / 2 + 'px', top: H / 2 + 'px', width: '0px', height: '0px' }); luz.classList.remove('on'); }
@@ -14127,6 +14256,9 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
       if (!L) return;
       if (tela !== 'combate') { sair(); return; }
       const p = L.passos[k];
+      if (typeof p.x === 'function') { let nx = ''; try { nx = p.x(); } catch (_) {} if (nx !== bal._x) { bal._x = nx; const e = bal.querySelector('.tut-tx'); if (e) e.innerHTML = nx; } }
+      $$('#ptBoard g.tk.tut-pulsa').forEach(g => g.classList.remove('tut-pulsa'));
+      if (p.pulsa) { let rf = []; try { rf = p.pulsa() || []; } catch (_) {} rf.forEach(x => { const g = $('#ptBoard g.tk[data-tok="' + x + '"]'); if (g) g.classList.add('tut-pulsa'); }); }
       if (p.ok && !avancando) { let v = false; try { v = p.ok(); } catch (_) {} if (v) { avancando = true; setTimeout(proximo, 450); } }
       posicionar();
     }
@@ -14137,7 +14269,7 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
     function porta(e){
       if (!L || livre || !e.isTrusted) return;
       const t = e.target;
-      if (t && t.closest && (t.closest('.tut-balao') || t.closest('#etapas'))) return;
+      if (t && t.closest && (t.closest('.tut-balao') || t.closest('#etapas') || t.closest('.fx-sup, .fx-vs, .fx-vs2'))) return;
       if (permitido(L.passos[k], t)) return;
       e.stopPropagation(); e.preventDefault();
       if (e.type === 'click') { bal.classList.remove('treme'); bal.offsetWidth; bal.classList.add('treme'); }
@@ -14181,11 +14313,11 @@ body.mn-calmo .cp-cenas img.zoom{animation:none}
       if (tela === 'combate') { render(); ir('capa'); }
       const nvS = sair.nv; setTimeout(() => MN.abrirTut && MN.abrirTut(nvS), 60);
     }
-    const nivel = nv => LICOES.filter(x => x.nivel === nv);
+    const nivel = (nv, cl) => LICOES.filter(x => x.nivel === nv && (!cl || x.cl === cl));
     return {
       iniciar, sair, ativo: () => !!L, LICOES,
-      itens: nv => nivel(nv).map(x => ({ ic: feitos()[x.id] ? '✅' : x.ic || (nv === 'BÁSICO' ? '🎓' : '🧠'), t: x.key ? x.nome.toUpperCase() : x.n + ' · ' + x.nome.toUpperCase(), c: x.c || (nv === 'BÁSICO' ? '#2a9d5a' : '#7b2fbe'), d: x.desc, ok: () => iniciar(x.id) })),
-      progresso: nv => { const f = feitos(), v = nv ? nivel(nv) : LICOES; return v.filter(x => f[x.id]).length + '/' + v.length; }
+      itens: (nv, cl) => nivel(nv, cl).map(x => ({ ic: feitos()[x.id] ? '✅' : x.ic || (nv === 'BÁSICO' ? '🎓' : '🧠'), t: x.key ? x.nome.toUpperCase() : x.n + ' · ' + x.nome.toUpperCase(), c: x.c || (nv === 'BÁSICO' ? '#2a9d5a' : '#7b2fbe'), d: x.desc, ok: () => iniciar(x.id) })),
+      progresso: (nv, cl) => { const f = feitos(), v = nv ? nivel(nv, cl) : LICOES.filter(x => x.nivel !== 'PERSONAGEM'); return v.filter(x => f[x.id]).length + '/' + v.length; }
     };
   })();
   window.TUT = TUT;
